@@ -27,16 +27,7 @@ app.get("/api/history", async (req, res) => {
             .query(query)
             .fetchAll();
 
-        const oneHourAgo = Date.now() - 60 * 60 * 1000;
-
-        const history = resources
-            .filter(item =>
-                item.windowEnd &&
-                new Date(item.windowEnd).getTime() >= oneHourAgo
-            )
-            .sort((a, b) =>
-                new Date(a.windowEnd) - new Date(b.windowEnd)
-            );
+        const history = resources.sort((a, b) => b._ts - a._ts);
 
         res.json(history);
 
