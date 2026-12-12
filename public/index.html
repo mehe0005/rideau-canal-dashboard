@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rideau Canal Ice Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Rideau Canal Ice Monitoring</h1>
+        <p>Real-time Skateway Safety Monitoring System</p>
+        <span id="lastUpdated">Waiting for data...</span>
+    </header>
+
+    <main>
+        <section class="overall">
+            <h2>Overall Safety Status</h2>
+            <div id="overallStatus" class="status">Loading...</div>
+        </section>
+
+        <h2>Sensor Locations</h2>
+        <section id="locations" class="locations">
+            <p>Loading sensor data...</p>
+        </section>
+
+        <section class="charts">
+            <h2>Ice Thickness Trends - Last Hour</h2>
+            <canvas id="iceChart"></canvas>
+
+            <h2>Surface Temperature Trends - Last Hour</h2>
+            <canvas id="temperatureChart"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>Rideau Canal Monitoring | Simulated sensor data</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

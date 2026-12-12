@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b5d;
+    color: white;
+    padding: 30px 8%;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+#lastUpdated {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    margin: 25px 0 15px;
+}
+
+.overall {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.status {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    font-weight: bold;
+}
+
+.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.caution {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.unsafe {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.locations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.location-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.location-card h3 {
+    margin-bottom: 15px;
+}
+
+.location-card p {
+    margin: 10px 0;
+}
+
+.location-card .status {
+    margin-top: 10px;
+}
+
+.charts {
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+canvas {
+    max-height: 300px;
+    margin-bottom: 35px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
