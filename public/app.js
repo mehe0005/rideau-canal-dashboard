@@ -3,6 +3,8 @@ let temperatureChart;
 
 const locations = ["Dows Lake", "Fifth Avenue", "NAC"];
 
+const chartColors = ["#65a9c2", "#234b60", "#91b9a8"];
+
 function getStatusClass(status) {
     const value = (status || "Unknown").toLowerCase();
 
@@ -32,6 +34,16 @@ function displayLocations(data) {
     container.innerHTML = data.map(sensor => {
         const status = sensor.safetyStatus || "Unknown";
 
+        let explanation = "Safety status could not be determined.";
+
+        if (status === "Safe") {
+            explanation = "Meets the defined safe ice and temperature thresholds.";
+        } else if (status === "Caution") {
+            explanation = "Meets caution thresholds but not all safe thresholds.";
+        } else if (status === "Unsafe") {
+            explanation = "Does not meet the defined caution thresholds.";
+        }
+
         return `
             <div class="location-card">
                 <h3>${sensor.location}</h3>
@@ -60,6 +72,8 @@ function displayLocations(data) {
                 <span class="status ${getStatusClass(status)}">
                     ${status.toUpperCase()}
                 </span>
+
+                <p class="safety-explanation">${explanation}</p>
             </div>
         `;
     }).join("");
@@ -99,20 +113,26 @@ function createCharts(data) {
         new Date(item.windowEnd).toLocaleTimeString()
     );
 
-    const iceDatasets = locations.map(location => ({
+    const iceDatasets = locations.map((location, index) => ({
         label: location,
         data: sorted.map(item =>
             item.location === location ? item.avgIceThickness : null
         ),
-        spanGaps: true
+        borderColor: chartColors[index],
+        backgroundColor: chartColors[index],
+        spanGaps: true,
+        tension: 0.3
     }));
 
-    const temperatureDatasets = locations.map(location => ({
+    const temperatureDatasets = locations.map((location, index) => ({
         label: location,
         data: sorted.map(item =>
             item.location === location ? item.avgSurfaceTemperature : null
         ),
-        spanGaps: true
+        borderColor: chartColors[index],
+        backgroundColor: chartColors[index],
+        spanGaps: true,
+        tension: 0.3
     }));
 
     if (iceChart) iceChart.destroy();

@@ -6,14 +6,15 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #edf3f6;
+    color: #243746;
 }
 
 header {
-    background: #123b5d;
+    background: #163b50;
     color: white;
     padding: 30px 8%;
+    border-bottom: 4px solid #8fc9d6;
 }
 
 header h1 {
@@ -21,13 +22,13 @@ header h1 {
 }
 
 header p {
-    color: #cbd5e1;
+    color: #c7dce5;
     margin-bottom: 12px;
 }
 
 #lastUpdated {
     font-size: 13px;
-    color: #cbd5e1;
+    color: #c7dce5;
 }
 
 main {
@@ -38,36 +39,38 @@ main {
 
 h2 {
     margin: 25px 0 15px;
+    color: #234b60;
 }
 
 .overall {
     background: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
+    border-radius: 8px;
+    border-left: 5px solid #70b8c9;
+    box-shadow: 0 2px 6px #0000000d;
 }
 
 .status {
     display: inline-block;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 8px 16px;
+    border-radius: 5px;
     background: #e2e8f0;
     font-weight: bold;
 }
 
 .safe {
-    background: #dcfce7;
-    color: #166534;
+    background: #dcefe4;
+    color: #286342;
 }
 
 .caution {
-    background: #fef3c7;
-    color: #92400e;
+    background: #fff0d5;
+    color: #875b17;
 }
 
 .unsafe {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #f8dfdf;
+    color: #963c3c;
 }
 
 .locations {
@@ -79,12 +82,14 @@ h2 {
 .location-card {
     background: white;
     padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
+    border-radius: 8px;
+    border-top: 3px solid #8fc9d6;
+    box-shadow: 0 2px 6px #0000000d;
 }
 
 .location-card h3 {
     margin-bottom: 15px;
+    color: #234b60;
 }
 
 .location-card p {
@@ -99,8 +104,8 @@ h2 {
     background: white;
     margin-top: 30px;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #0000000d;
 }
 
 canvas {
@@ -111,5 +116,5 @@ canvas {
 footer {
     text-align: center;
     padding: 25px;
-    color: #64748b;
+    color: #718391;
 }
