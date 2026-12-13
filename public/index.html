@@ -3,40 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rideau Canal Ice Monitor</title>
+    <title>Rideau Canal | Ice Monitor</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Rideau Canal Ice Monitor</h1>
-        <p>Environmental conditions across three monitored locations</p>
-        <span id="lastUpdated">Waiting for data...</span>
-    </header>
+    <main class="dashboard">
 
-    <main>
+        <header class="header">
+            <div>
+                <h1>RIDEAU <span>/ ICE</span></h1>
+                <p>RIDEAU CANAL ENVIRONMENTAL MONITORING</p>
+            </div>
+            <span class="monitor-label">LIVE MONITOR</span>
+        </header>
+
         <section class="overall">
-            <h2>Overall Safety Status</h2>
-            <div id="overallStatus" class="status">Loading...</div>
+            <div>
+                <p class="section-label">OVERALL SAFETY</p>
+                <div id="overallStatus" class="status">Loading...</div>
+            </div>
+            <p id="lastUpdated" class="updated">Waiting for data...</p>
         </section>
 
-        <h2>Monitoring Locations</h2>
-        <section id="locations" class="locations">
-            <p>Loading sensor data...</p>
+        <section class="locations-section">
+            <h2>LOCATION READINGS</h2>
+            <div id="locations" class="locations">
+                <p>Loading sensor data...</p>
+            </div>
         </section>
 
-        <section class="charts">
-            <h2>Ice Thickness Trends - Last Hour</h2>
-            <canvas id="iceChart"></canvas>
+        <section class="charts-section">
+            <h2>LAST-HOUR TRENDS</h2>
 
-            <h2>Surface Temperature Trends - Last Hour</h2>
-            <canvas id="temperatureChart"></canvas>
+            <div class="chart">
+                <h3>ICE THICKNESS <span>CM</span></h3>
+                <canvas id="iceChart"></canvas>
+            </div>
+
+            <div class="chart">
+                <h3>SURFACE TEMPERATURE <span>°C</span></h3>
+                <canvas id="temperatureChart"></canvas>
+            </div>
         </section>
+
+        <footer>
+            SIMULATED SENSOR DATA
+            <span>·</span>
+            AUTOMATIC REFRESH EVERY 30 SECONDS
+        </footer>
+
     </main>
-
-    <footer>
-        <p>Rideau Canal Ice Monitor | Simulated sensor data | Updates every 30 seconds</p>
-    </footer>
 
     <script src="app.js"></script>
 </body>
